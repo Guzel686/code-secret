@@ -10,6 +10,25 @@ Version remise J1 : tag [`jalon-1`](https://github.com/Guzel686/code-secret/tree
 
 Les fichiers `index.html` et `style.css` décrivent la page et son apparence. `game.js` contient les règles ; `app.js` relie les commandes visibles au même moteur que l’API. Aucune installation ni connexion n’est nécessaire pour jouer localement.
 
+## Atelier 7 du 2 décembre 2026 : testeur indépendant
+
+Un projet local séparé, `testeur-api`, a été créé pour tester les jeux publiés via leur API, sans importer leur moteur et sans ajouter le bonus de mutation. Sources : contrat API 0.2, annexe code-couleurs-1.0 et support de l’atelier 7.
+
+| Jeu publié | Prévus | Lancés | Conformes | Écarts | Sans résultat | Non lancés |
+| --- | --- | --- | --- | --- | --- | --- |
+| https://guzel686.github.io/code-secret/ | 134 | 134 | 134 | 0 | 0 | 0 |
+| https://maissa004.github.io/code-secret/ | 134 | 134 | 134 | 0 | 0 | 0 |
+
+Les deux rapports finaux HTML et JSON se trouvent dans le dossier local `testeur-api/rapports`, séparé du dépôt du jeu : `guzel686-github-io-code-secret-2026-12-02T10-12-46-623Z` et `maissa004-github-io-code-secret-2026-12-02T10-12-50-687Z`. Chaque HTML contient sa capture ; il peut être partagé seul. Ils portent la même empreinte SHA-256 de suite `de6427e7bae91e34c0f3c5eeee2b7101bad22e627dc6946bbda6b43f6dfc4b1a` et le même lanceur. La version affichée de notre jeu testé est 0.2.2 ; celle de l’autre jeu est 0.4.
+
+**Attendus.** Configuration exacte et état initial du contrat ; neuf exemples T01–T09 ; 72 autres couples de codes reproductibles. L’oracle de comptage est indépendant du jeu : somme des minimums des effectifs par couleur, moins les couleurs bien placées. Les autres cas vérifient erreurs et priorités, refus sans consommation, fins de partie, redémarrage et copies des données. La suite couvre 6 cas accès/configuration, 20 démarrages, 81 indices, 17 refus, 4 cycles de vie et 6 indépendances de données. Les attentes ont été écrites avant les appels ; les détails attendu/obtenu figurent dans les rapports.
+
+**Observé.** Les quatre fonctions ont été exercées sur les deux jeux, avec 134 cas conformes par URL. Aucun essai interrompu ni non lancé. Codex a aussi examiné les captures : proposition de quatre rouges dans l’historique, 2 bien placées, 0 mal placée et compteur à 1/10 dans les deux interfaces après l’appel API au secret connu.
+
+**Outils et limites.** Node.js lance le programme et génère les rapports ; Playwright pilote Chrome avec un contexte neuf par URL ; la suite JavaScript compare les réponses aux attendus ; HTML et JSON exposent les résultats. Aucune série n’est annoncée exhaustive. Ces résultats ne prouvent pas toutes les combinaisons, tous les navigateurs ni la qualité du hasard ; l’inspection visuelle ne couvre qu’un cas. Le testeur conserve les cas non lancés et les interruptions s’il en rencontre. Une nouvelle modification du testeur impose de relancer les deux jeux avec la même suite.
+
+L’auteur doit encore relire les rapports et transmettre personnellement celui de Maissa pour en discuter. Cet échange n’est pas déclaré effectué à ce stade. Aucun changement du jeu, aucun nouveau tag de rendu et aucun bonus n’ont été réalisés pour cet atelier.
+
 ## Correction du deuxième essai du 2 décembre 2026
 
 **Défaut signalé par l’auteur.** En version 0.2.1 (`118652e`), les cases restaient remplies après validation. La quatrième position restait active : sélectionner quatre nouvelles couleurs remplaçait successivement cette seule case, au lieu de préparer une nouvelle proposition. Les tests existants ne couvraient pas deux saisies complètes successives dans l’interface.
@@ -40,7 +59,7 @@ Retour de l’auteur sur la version à pastilles : le reste de la présentation 
 
 **Obtenu le 25 novembre.** `node --test tests/game.test.cjs tests/browser.test.cjs` : **8 tests réussis, 0 échec** sur la version locale 0.2.0. Le parcours navigateur a été adapté aux boutons. Il vérifie les cas précédents, la victoire au dixième essai et le redémarrage. Pas de débordement horizontal ou vertical de la page après dix essais à **375 × 667, 360 × 640, 320 × 568 et 1280 × 800** pixels, avec zoom standard. L’historique dispose d’une région défilante accessible au clavier : les dix essais restent dans le document, sans être supprimés. Capture mobile 375 × 667 examinée visuellement.
 
-**Limites.** Le premier retour Fairphone concernait la version à listes ; le réessai de la version 0.2.2 à pastilles est maintenant confirmé dans la section de correction du 2 décembre. Des écrans plus petits, le zoom ou des polices agrandies peuvent nécessiter un défilement pour préserver la lisibilité. Les règles défilent dans leur fenêtre si nécessaire. L’API n’est pas encore déclarée entièrement conforme : ses vérifications seront complétées pour J2.
+**Limites.** Le premier retour Fairphone concernait la version à listes ; le réessai de la version 0.2.2 à pastilles est maintenant confirmé dans la section de correction du 2 décembre. Des écrans plus petits, le zoom ou des polices agrandies peuvent nécessiter un défilement pour préserver la lisibilité. Les règles défilent dans leur fenêtre si nécessaire. Les vérifications de l’API ont depuis été élargies dans la section Atelier 7 ; elles restent limitées aux cas décrits.
 
 **Exercice 6.1, essai manuel API avant modification.** L’auteur a ouvert le jeu publié avec `?test=1`, constaté `version: "0.2"` et les quatre fonctions, puis imposé rouge–rouge–bleu–vert. Départ observé : `playing`, 0 essai, historique vide. Une proposition de quatre rouges envoyée via `submitGuess` a donné 2 bien placées, 0 mal placée, 1 essai, `lastError: null` ; l’écran et la console correspondent selon sa confirmation. Ce test ciblé ne prouve pas tous les points du contrat.
 
