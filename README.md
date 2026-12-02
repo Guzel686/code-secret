@@ -27,7 +27,7 @@ Les deux rapports finaux HTML et JSON se trouvent dans le dossier local `testeur
 
 **Outils et limites.** Node.js lance le programme et génère les rapports ; Playwright pilote Chrome avec un contexte neuf par URL ; la suite JavaScript compare les réponses aux attendus ; HTML et JSON exposent les résultats. Aucune série n’est annoncée exhaustive. Ces résultats ne prouvent pas toutes les combinaisons, tous les navigateurs ni la qualité du hasard ; l’inspection visuelle ne couvre qu’un cas. Le testeur conserve les cas non lancés et les interruptions s’il en rencontre. Une nouvelle modification du testeur impose de relancer les deux jeux avec la même suite.
 
-L’auteur doit encore relire les rapports et transmettre personnellement celui de Maissa pour en discuter. Cet échange n’est pas déclaré effectué à ce stade. Aucun changement du jeu, aucun nouveau tag de rendu et aucun bonus n’ont été réalisés pour cet atelier.
+Discussion avec le binôme confirmée par l’auteur le 2 décembre 2026 : les deux personnes ont compris que 134 cas ont été exécutés par jeu sans problème détecté dans ces cas, mais que cela ne garantit pas une absence de défaut à 100 %, puisque toutes les combinaisons et situations possibles n’ont pas été testées. Aucun changement du jeu, aucun nouveau tag de rendu et aucun bonus n’ont été réalisés pour cet atelier.
 
 ## Correction du deuxième essai du 2 décembre 2026
 
