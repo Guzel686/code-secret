@@ -56,10 +56,13 @@ function render(state) {
   });
   const scroll = document.querySelector("#history-scroll");
   scroll.scrollTop = scroll.scrollHeight;
-  if (state.status === "playing" && state.attempts === 0 && !state.lastError) {
+  // Après un essai accepté, préparer une saisie vide sans toucher à l’historique.
+  // En cas de refus, conserver les couleurs pour permettre de compléter la saisie.
+  if (state.status === "playing" && !state.lastError) {
     choices = [null, null, null, null];
     activePosition = 0;
     showChoices();
+    if (state.attempts > 0) slots[0].focus();
   }
 }
 const game = createCodeSecretGame(render);

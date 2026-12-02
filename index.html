@@ -11,7 +11,7 @@
 <body>
 <main>
   <header>
-    <div><p class="eyebrow">Un jeu de logique · v0.2.1</p><h1>Code secret</h1></div>
+    <div><p class="eyebrow">Un jeu de logique · v0.2.2</p><h1>Code secret</h1></div>
     <button id="show-rules" class="secondary" type="button" aria-haspopup="dialog">Règles</button>
   </header>
   <p class="reminder">4 couleurs à trouver · 10 essais<br>Les couleurs peuvent se répéter.</p>
@@ -42,7 +42,7 @@
 <dialog id="rules" aria-labelledby="rules-title">
   <div class="section-heading"><h2 id="rules-title">Comment jouer</h2><button id="close-rules" class="secondary" type="button">Fermer</button></div>
   <p>Retrouvez un code caché de quatre couleurs, parmi rouge, bleu, vert, jaune, orange et violet. Une couleur peut se répéter ; le code reste fixe pendant la partie.</p>
-  <p>Choisissez les quatre positions de gauche à droite. Touchez une position pour la modifier, puis une couleur. Vous pouvez tout modifier avant de valider.</p>
+  <p>Choisissez les quatre positions de gauche à droite. Touchez une position pour la modifier, puis une couleur. Vous pouvez tout modifier avant de valider. Après chaque essai accepté, les cases se vident pour le suivant ; votre proposition reste dans l’historique.</p>
   <p><strong>Bien placées</strong> : bonne couleur à la bonne position.<br><strong>Mal placées</strong> : couleur présente à une autre position.</p>
   <p>Les bien placées sont comptées d’abord, puis les mal placées parmi les occurrences restantes. Chaque occurrence compte une seule fois. Les indices ne désignent pas les positions.</p>
   <p>Vous avez dix essais. Une proposition incomplète est refusée sans consommer d’essai. Quatre bien placées donnent la victoire, même au dixième essai ; sinon, la partie est perdue après dix essais.</p>

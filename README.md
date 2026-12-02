@@ -2,13 +2,25 @@
 
 Jeu solo inspiré du Mastermind, réalisé avec Codex dans le cadre de l’atelier de technologie émergente. L’objectif est une application simple, compréhensible et utilisable sur ordinateur et smartphone.
 
-Version actuelle : **0.2.1**, interface compacte du 25 novembre 2026. La version J1 (0.1.0) est conservée par le tag `jalon-1`. Pour jouer, ouvrir `index.html` dans un navigateur. Choisir quatre couleurs et valider. Au clavier : Tab pour changer de commande, Entrée ou Espace pour activer une pastille ; Échap ferme les règles.
+Version actuelle : **0.2.2**, correction de la saisie du 2 décembre 2026. La version J1 (0.1.0) est conservée par le tag `jalon-1`. Pour jouer, ouvrir `index.html` dans un navigateur. Choisir quatre couleurs et valider. Au clavier : Tab pour changer de commande, Entrée ou Espace pour activer une pastille ; Échap ferme les règles.
 
 Jeu publié : https://guzel686.github.io/code-secret/
 Dépôt : https://github.com/Guzel686/code-secret
 Version remise J1 : tag [`jalon-1`](https://github.com/Guzel686/code-secret/tree/jalon-1). Ce tag repère la version remise ; le site peut évoluer après ce jalon.
 
 Les fichiers `index.html` et `style.css` décrivent la page et son apparence. `game.js` contient les règles ; `app.js` relie les commandes visibles au même moteur que l’API. Aucune installation ni connexion n’est nécessaire pour jouer localement.
+
+## Correction du deuxième essai du 2 décembre 2026
+
+**Défaut signalé par l’auteur.** En version 0.2.1 (`118652e`), les cases restaient remplies après validation. La quatrième position restait active : sélectionner quatre nouvelles couleurs remplaçait successivement cette seule case, au lieu de préparer une nouvelle proposition. Les tests existants ne couvraient pas deux saisies complètes successives dans l’interface.
+
+**Scénario et attendu, fixés avant correction.** Imposer le secret violet–violet–violet–violet. Jouer rouge–bleu–vert–jaune. Attendu : un essai conservé dans l’historique, quatre cases vides numérotées 1 à 4, position 1 active et focus sur celle-ci. Saisir ensuite orange–violet–orange–violet : l’historique doit contenir exactement les deux propositions, compteur à 2. Une saisie de trois couleurs ensuite doit être refusée en conservant ces trois choix et les deux essais précédents.
+
+**Avant.** Le nouveau test automatisé « Deux essais successifs » échoue sur `118652e` : attendu `["1", "2", "3", "4"]`, obtenu `["R", "B", "V", "J"]`. Le diagnostic du 25 novembre sur le site publié avait aussi montré qu’une deuxième saisie orange–violet–orange–violet affichait rouge–bleu–vert–violet.
+
+**Correction.** Lorsqu’une proposition est acceptée et que la partie continue, l’interface vide les quatre choix et remet la position active et le focus sur la première case. L’historique métier reste intact. Un refus conserve la saisie ; victoire et défaite conservent leurs commandes désactivées. Le moteur `game.js` ne change pas.
+
+**Après.** Même test, non modifié après correction : réussi. Commande locale `node --test tests/game.test.cjs tests/browser.test.cjs` : **9 tests exécutés, 9 réussis, 0 échec** le 2 décembre. Le nouveau test couvre deux propositions successives, leurs historiques exacts, le compteur, le focus, puis une saisie incomplète conservée et complétée. Le test d’interface existant continue de couvrir API, clavier, règles, victoire au dixième essai, redémarrage et formats mobiles simulés. Réessai personnel sur le Fairphone encore à confirmer pour cette version.
 
 ## Évolution J2 du 25 novembre 2026
 
@@ -149,4 +161,4 @@ Le secret imposé est réservé aux vérifications prévues par le contrat 0.2. 
 
 ## Limites
 
-Jeu et API vérifiés sur les cas indiqués, localement et via le scénario navigateur publié ; les tests ne prouvent pas tous les comportements possibles ni la conformité complète de l’API. Reste à faire : les cases ouvertes de J1 ci-dessus, puis pour J2 le contrôle complet de conformité de l’API, un essai sur un vrai smartphone, le retour sur le jeu d’un camarade et la capsule. Aucune correction d’un défaut réel du jeu avec preuves avant/après n’est encore documentée ; l’atelier 5 permet un ajout expliqué pour J1, décrit ci-dessus.
+Jeu et API vérifiés sur les cas indiqués, localement et via le scénario navigateur publié ; les tests ne prouvent pas tous les comportements possibles ni la conformité complète de l’API. Reste à faire : les cases ouvertes de J1 ci-dessus, puis pour J2 le contrôle complet de conformité de l’API, un essai sur un vrai smartphone, le retour sur le jeu d’un camarade et la capsule. Pour J1, un ajout expliqué avait été documenté selon l’atelier 5. Pour J2, une correction réelle avec preuve avant/après est maintenant décrite dans la section du 2 décembre.

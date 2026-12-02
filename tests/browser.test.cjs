@@ -80,3 +80,44 @@ test("Pastilles, clavier, règles, API et historique compact sur mobile", async 
     assert.deepEqual(errors,[]);
   } finally {await browser.close();}
 });
+
+
+test("Deux essais successifs : saisie vidée, position 1 et historique conservé", async () => {
+  const browser = await chromium.launch({headless:true,
+    ...(process.env.CODE_SECRET_BROWSER ? {executablePath:process.env.CODE_SECRET_BROWSER} : {})});
+  try {
+    const page = await browser.newPage({viewport:{width:375,height:667}});
+    const base = process.env.CODE_SECRET_URL || pathToFileURL(path.resolve(__dirname,"../index.html")).href;
+    await page.goto(base+"?test=1");
+    await page.evaluate(()=>window.codeSecretTest.startGame({secret:Array(4).fill("violet")}));
+    const choose = color => page.locator(`[data-choice="${color}"]`).click();
+    const validate = page.getByRole("button",{name:"Valider la proposition"});
+    const first = ["rouge","bleu","vert","jaune"];
+    for (const color of first) await choose(color);
+    await validate.click();
+    assert.deepEqual(await page.locator(".slot").allTextContents(),["1","2","3","4"],"Un essai accepté vide les quatre cases");
+    assert.equal(await page.locator(".slot").first().getAttribute("aria-pressed"),"true");
+    assert.equal(await page.locator(".slot").first().evaluate(el=>el===document.activeElement),true);
+    assert.equal(await page.locator("#history > li").count(),1);
+    assert.deepEqual(await page.evaluate(()=>window.codeSecretTest.getState().history[0].guess),first);
+    const second = ["orange","violet","orange","violet"];
+    for (const color of second) await choose(color);
+    await validate.click();
+    const state = await page.evaluate(()=>window.codeSecretTest.getState());
+    assert.equal(state.attempts,2);
+    assert.deepEqual(state.history.map(entry=>entry.guess),[first,second]);
+    assert.deepEqual(await page.locator(".slot").allTextContents(),["1","2","3","4"]);
+    assert.equal(await page.locator("#history > li").count(),2);
+    // Un refus doit conserver les couleurs déjà choisies et les deux essais précédents.
+    for (const color of ["rouge","bleu","vert"]) await choose(color);
+    await validate.click();
+    assert.deepEqual(await page.locator(".slot").evaluateAll(els=>els.map(el=>el.dataset.color)),["rouge","bleu","vert",""]);
+    assert.equal(await page.evaluate(()=>window.codeSecretTest.getState().attempts),2);
+    assert.equal(await page.locator("#history > li").count(),2);
+    assert.match(await page.locator("#error").innerText(),/quatre couleurs/);
+    await choose("jaune");
+    await validate.click();
+    assert.equal(await page.evaluate(()=>window.codeSecretTest.getState().attempts),3);
+    assert.deepEqual(await page.locator(".slot").allTextContents(),["1","2","3","4"]);
+  } finally {await browser.close();}
+});
