@@ -29,6 +29,20 @@ Les deux rapports finaux HTML et JSON se trouvent dans le dossier local `testeur
 
 Discussion avec le binôme confirmée par l’auteur le 2 décembre 2026 : les deux personnes ont compris que 134 cas ont été exécutés par jeu sans problème détecté dans ces cas, mais que cela ne garantit pas une absence de défaut à 100 %, puisque toutes les combinaisons et situations possibles n’ont pas été testées. Aucun changement du jeu, aucun nouveau tag de rendu et aucun bonus n’ont été réalisés pour cet atelier.
 
+**Essai manuel du jeu du binôme.** Le 2 décembre 2026, après avoir essayé https://maissa004.github.io/code-secret/, l’auteur indique que le jeu fonctionne bien et ne signale aucun problème. Les étapes précises, l’appareil et le navigateur ne sont pas renseignés. Ce retour complète les tests API automatisés sans prouver tous les comportements possibles.
+
+### Recherche supplémentaire de défauts demandée par le professeur
+
+À la demande de l’auteur, `extra.cjs` dans le testeur séparé élargit les vérifications, sans introduire de défaut volontaire et sans modifier les jeux. Même suite exécutée sur les deux sites le 2 décembre 2026 : **10 387 cas supplémentaires prévus, lancés et conformes par jeu ; 0 écart, 0 sans résultat, 0 non lancé**.
+
+La série G comprend 10 368 essais de comptage : chacun des 1 296 secrets possibles est confronté aux six propositions uniformes, à son inverse et à lui-même. Chaque proposition part d’une partie neuve. Certains couples sont répétés pour les secrets uniformes ou symétriques. L’oracle indépendant recherche l’appariement maximal des occurrences restantes après les bien placées ; il est autocontrôlé par la formule des effectifs.
+
+Les 19 cas de la série H vérifient les victoires à chacun des coups 1 à 10, des démarrages invalides après la fin, des refus successifs à différents compteurs, la défaite après un refus à neuf et le rechargement du mode test.
+
+Rapports locaux dans `testeur-api/rapports` : `guzel686-github-io-supplement-2026-12-02T10-36-26-022Z.html` et `maissa004-github-io-supplement-2026-12-02T10-36-53-381Z.html`, avec leurs JSON. Même script SHA-256 `e25cfb1c7c3f9065b6fa60f021fc16123c33a57473ba9811a70052d26fca857b` sur les deux jeux.
+
+**Interprétation : aucun nouvel écart détecté.** Tous les secrets ont été exercés, mais pas les 1 679 616 couples secret/proposition ni toutes les suites d’actions. Cela renforce la confiance sans garantir l’absence de défaut. Les nouveaux rapports restent à transmettre et discuter ; l’échange déjà confirmé concernait les 134 cas initiaux.
+
 ## Correction du deuxième essai du 2 décembre 2026
 
 **Défaut signalé par l’auteur.** En version 0.2.1 (`118652e`), les cases restaient remplies après validation. La quatrième position restait active : sélectionner quatre nouvelles couleurs remplaçait successivement cette seule case, au lieu de préparer une nouvelle proposition. Les tests existants ne couvraient pas deux saisies complètes successives dans l’interface.
