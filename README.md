@@ -1,6 +1,6 @@
 # Code secret en couleurs
 
-Jeu solo inspiré du Mastermind, créé avec Codex pour l’atelier de technologie émergente. Version du jeu : **0.2.2**. API commune : **0.2**. La version J1 reste accessible par le tag [jalon-1](https://github.com/Guzel686/code-secret/tree/jalon-1).
+Jeu solo inspiré du Mastermind, créé avec Codex pour l’atelier de technologie émergente. Version du jeu : **0.2.2**. API commune : **0.2**. Version remise J2 : tag [final](https://github.com/Guzel686/code-secret/tree/final). La version J1 reste accessible par le tag [jalon-1](https://github.com/Guzel686/code-secret/tree/jalon-1).
 
 - [Jouer dans le navigateur](https://guzel686.github.io/code-secret/)
 - [Consulter le code](https://github.com/Guzel686/code-secret)
@@ -82,4 +82,4 @@ Le commit [afcb5c9](https://github.com/Guzel686/code-secret/commit/afcb5c9) vide
 
 Les tests automatisés utilisent Chrome. Le toucher et les formats 375 × 667 et 320 × 568 du rapport d’interface sont simulés. Le lecteur d’écran, le zoom important, tous les navigateurs et toutes les tailles d’écran n’ont pas été vérifiés. L’historique et les règles peuvent défiler. Les tests ne couvrent ni toutes les suites d’actions ni tous les couples secret/proposition et ne valident pas statistiquement le hasard.
 
-La préparation du rendu J2 est en cours : le tag `final`, le document Word des liens et la capsule personnelle de 4 à 5 minutes restent à finaliser. Le tag `jalon-1` est conservé. Les documents personnels et la vidéo restent hors du dépôt public.
+La version J2 est repérée par le tag `final`. Le tag `jalon-1` reste conservé. Le document Word transmet les liens du dépôt, du jeu publié et le tag de la version remise. La capsule personnelle de 4 à 5 minutes est à déposer séparément sur Cyberlearn ; les documents personnels et la vidéo restent hors du dépôt public.
